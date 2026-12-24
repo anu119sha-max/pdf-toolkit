@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free online PDF tools. Merge, split, compress, rotate and convert PDF files directly in your browser.">
+  <meta name="theme-color" content="#6d4aff">
+  <title>PDF Toolkit — Free Online PDF Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 3v18m-4-9h8m-3-3 3 3-3 3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M5 7l7 5-7 5M19 7l-7 5 7 5"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M8 8l4 4 4-4m-4 4v7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="15" rx="2"/><path d="M7 4V2h14v15h-4M3 15l4-4 4 4 2-2 4 4"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="m5 12 7 7 7-7M12 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="PDF Toolkit home"><span class="brand-mark">P</span><span>PDF <b>Toolkit</b></span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#tools">All tools</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a>
+        <button class="nav-link" type="button" data-modal="about">About</button>
+      </nav>
+      <a class="header-cta" href="#tools">Explore tools <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE. PRIVATE. FREE.</div>
+            <h1>Everything you need to<br><span>work with PDFs.</span></h1>
+            <p class="hero-lead">A simple set of tools to merge, split, compress and convert your documents. No account. No uploads. Just get it done.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#tools">Explore PDF tools <span>→</span></a><span class="trust-note"><span class="trust-check">✓</span> Files stay on your device</span></div>
+            <div class="hero-mini-stats"><div><strong>6</strong><span>Free tools</span></div><i></i><div><strong>100%</strong><span>Browser-based</span></div><i></i><div><strong>0</strong><span>Uploads required</span></div></div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-glow"></div><div class="floating-chip chip-top">✦ &nbsp; Easy to use</div>
+            <div class="document-card"><div class="doc-top"><span class="doc-icon">PDF</span><span class="doc-menu">•••</span></div><div class="doc-title-line"></div><div class="doc-line wide"></div><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="doc-line wide"></div><div class="doc-line"></div><div class="doc-footer"><span>DOCUMENT.PDF</span><b>READY</b></div></div>
+            <div class="floating-chip chip-bottom"><span class="chip-check">✓</span> Your files never leave your device</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="upload-band"><div class="container"><div class="upload-card" id="heroDropzone"><div class="upload-icon">↑</div><div class="upload-copy"><h2>Drop your PDF here to get started</h2><p>Choose a file and select what you want to do with it.</p></div><div class="upload-action"><button class="btn btn-primary" id="heroSelectBtn" type="button">Choose PDF <span>↗</span></button><small>PDF files only · Your files stay private</small></div><input id="heroFileInput" type="file" accept=".pdf,application/pdf" multiple hidden></div></div></section>
+
+      <section class="tools-section section-pad" id="tools"><div class="container"><div class="section-heading"><div><div class="eyebrow">YOUR PDF TOOLBOX</div><h2>What would you like to do?</h2><p>Pick a tool and get started in seconds.</p></div><span class="tool-count">06 TOOLS AVAILABLE</span></div>
+        <div class="tools-grid">
+          <a class="tool-card" href="#tool-merge"><span class="tool-card-icon purple"><svg class="icon"><use href="#i-merge"/></svg></span><span class="tool-card-body"><strong>Merge PDF</strong><small>Combine multiple PDFs into one file.</small></span><span class="card-arrow">↗</span></a>
+          <a class="tool-card" href="#tool-split"><span class="tool-card-icon blue"><svg class="icon"><use href="#i-split"/></svg></span><span class="tool-card-body"><strong>Split PDF</strong><small>Extract the pages you need.</small></span><span class="card-arrow">↗</span></a>
+          <a class="tool-card" href="#tool-compress"><span class="tool-card-icon green"><svg class="icon"><use href="#i-compress"/></svg></span><span class="tool-card-body"><strong>Compress PDF</strong><small>Reduce file size for easier sharing.</small></span><span class="card-arrow">↗</span></a>
+          <a class="tool-card" href="#tool-pdfToJpg"><span class="tool-card-icon orange"><svg class="icon"><use href="#i-image"/></svg></span><span class="tool-card-body"><strong>PDF to JPG</strong><small>Turn PDF pages into JPG images.</small></span><span class="card-arrow">↗</span></a>
+          <a class="tool-card" href="#tool-jpgToPdf"><span class="tool-card-icon pink"><svg class="icon"><use href="#i-images"/></svg></span><span class="tool-card-body"><strong>JPG to PDF</strong><small>Make a PDF from your JPG photos.</small></span><span class="card-arrow">↗</span></a>
+          <a class="tool-card" href="#tool-rotate"><span class="tool-card-icon violet"><svg class="icon"><use href="#i-rotate"/></svg></span><span class="tool-card-body"><strong>Rotate PDF</strong><small>Fix pages facing the wrong way.</small></span><span class="card-arrow">↗</span></a>
+        </div>
+      </div></section>
+      <section class="how-section section-pad" id="how-it-works"><div class="container"><div class="section-heading centered"><div class="eyebrow">NO COMPLICATED STEPS</div><h2>Three steps. That's it.</h2><p>Everything happens right in your browser.</p></div><div class="steps-grid"><div class="step"><span>01</span><h3>Choose your tool</h3><p>Select the PDF task you want to complete.</p></div><div class="step"><span>02</span><h3>Add your file</h3><p>Pick a document from your device. It stays there.</p></div><div class="step"><span>03</span><h3>Download your result</h3><p>Let the tool work, then save your new file.</p></div></div></div></section>
+      <section class="privacy-strip"><div class="container privacy-inner"><div class="privacy-symbol">⌑</div><div><h2>Your documents stay yours.</h2><p>Files are processed locally in your browser. They are not uploaded to a server.</p></div><button type="button" class="btn btn-light" data-modal="privacy">Read our privacy policy <span>→</span></button></div></section>
+      <section class="faq-section section-pad" id="faq"><div class="container faq-wrap"><div class="section-heading"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Frequently asked questions</h2><p>A few quick answers before you begin.</p></div></div><div class="faq-list">
+        <div class="faq-item"><button class="faq-toggle" type="button" aria-expanded="false"><span>Are these PDF tools free?</span><b>+</b></button><div class="faq-answer"><p>Yes. The tools on this page are free to use. There is no account or subscription.</p></div></div>
+        <div class="faq-item"><button class="faq-toggle" type="button" aria-expanded="false"><span>Are my documents uploaded?</span><b>+</b></button><div class="faq-answer"><p>No. Your selected files are processed in your browser and are not sent to our server. The page does load its open-source processing libraries from public CDNs.</p></div></div>
+        <div class="faq-item"><button class="faq-toggle" type="button" aria-expanded="false"><span>Can I use these tools on my phone?</span><b>+</b></button><div class="faq-answer"><p>Yes. The layout works on modern phones, tablets and desktop browsers. Larger files may take longer on phones.</p></div></div>
+        <div class="faq-item"><button class="faq-toggle" type="button" aria-expanded="false"><span>Why can a compressed PDF sometimes be larger?</span><b>+</b></button><div class="faq-answer"><p>Compression rebuilds pages as images. If your original PDF is already optimized, the rebuilt file can be larger and text may no longer be selectable. Keep your original file and check the result.</p></div></div>
+      </div></div></section>
+    </section>
+
+    <section id="toolView" hidden aria-busy="false"><div class="container tool-page"><a class="back-link" href="#home">← Back to all tools</a><div class="tool-panel" id="toolPanel"><div class="tool-heading"><div class="tool-heading-icon" id="toolIcon"></div><div><div class="eyebrow">PDF TOOLKIT</div><h1 id="toolTitle" tabindex="-1"></h1><p id="toolDesc"></p></div></div>
+      <div class="tool-dropzone" id="toolDropzone"><div class="upload-icon">↑</div><h2 id="toolDropTitle">Choose a file</h2><p id="toolDropHint">Select or drop your file here.</p><button class="btn btn-primary" id="toolSelectBtn" type="button">Select file</button><input id="toolFileInput" type="file" hidden></div>
+      <div class="file-area" id="fileArea" hidden><div class="file-area-head"><strong id="fileAreaTitle">Selected files</strong><span id="fileCount"></span></div><ul class="file-list" id="fileList"></ul></div>
+      <div id="optionsArea"></div><div class="tool-alert" id="toolAlert" role="alert" hidden></div>
+      <div class="tool-progress" id="toolProgress" hidden><span class="spinner"></span><span id="toolProgressText">Working…</span></div>
+      <div class="tool-actions" id="toolActions" hidden><button class="btn btn-primary" id="toolRunBtn" type="button">Run tool</button><button class="btn btn-ghost" id="toolResetBtn" type="button">Start over</button></div>
+      <div class="tool-result" id="toolResult" hidden></div>
+    </div><p class="local-note">🔒 Your files are processed locally in your browser.</p></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">P</span><span>PDF <b>Toolkit</b></span></a><p>Simple tools for everyday PDF tasks.</p><nav><button type="button" data-modal="about">About</button><button type="button" data-modal="privacy">Privacy</button><button type="button" data-modal="terms">Terms</button><button type="button" data-modal="contact">Contact</button></nav></div><div class="container footer-bottom"><span>© 2026 PDF Toolkit. All rights reserved.</span><span>Made for simpler document work.</span></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></div><button class="modal-dismiss" type="button" data-close-modal aria-label="Close dialog"></button></div>
+</body>
+</html>
